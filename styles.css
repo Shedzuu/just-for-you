@@ -150,12 +150,14 @@ h1,h2{font-family:var(--serif);font-weight:500;color:var(--wine);margin:0}
 .sheet{position:relative;width:min(90vw,420px);padding:clamp(34px,9vw,52px) clamp(24px,7vw,40px) clamp(28px,7vw,40px);border-radius:4px;
   box-shadow:0 30px 50px -28px rgba(120,67,84,.45),0 2px 6px rgba(120,67,84,.08);text-align:left}
 .sheet::after{content:"";position:absolute;inset:10px;border:1px solid rgba(200,166,120,.45);border-radius:2px;pointer-events:none}
-.sheet-fold{position:absolute;left:0;right:0;top:50%;height:14px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,rgba(120,67,84,.05) 45%,rgba(255,255,255,.7) 55%,transparent);pointer-events:none}
-.sheet-sprig{position:absolute;right:14px;top:12px;width:74px;opacity:.9}
+.sheet-fold{position:absolute;left:0;right:0;top:50%;height:14px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,rgba(120,67,84,.05) 45%,rgba(255,255,255,.7) 55%,transparent);pointer-events:none;opacity:0}
+.sheet-sprig{position:absolute;right:14px;top:12px;width:74px;opacity:0}
 .sheet-greet{font-family:var(--hand);font-size:clamp(34px,10vw,46px);color:var(--wine);font-weight:400;margin:0 0 14px}
 .sheet-body p{font-family:var(--serif);font-style:italic;font-size:clamp(21px,5.9vw,25px);line-height:1.38;color:var(--ink);margin:0 0 14px}
 .sheet-sign{font-size:clamp(30px,8.6vw,40px);color:var(--dusty);text-align:right;margin:8px 6px 0 0}
-.ink{display:inline-block}
+.ink{display:inline-block;clip-path:inset(0 100% 0 0)}
+.sheet-body .word{opacity:0}
+#letterCta{opacity:0}
 .word{display:inline-block;white-space:pre}
 .cta-row{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:4px}
 .buddy--letter{--bw:58px;margin-bottom:-4px}

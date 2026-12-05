@@ -179,8 +179,9 @@
     $$(".env-back,.env-front,.env-flap,.env-head,#buddyPeek").forEach((e) => anim(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 350 }));
     await anim(stage, [{ transform: "none" }, { transform: `translate(${tx}px,${ty}px) scale(${k})` }], { duration: 1100, easing: "cubic-bezier(.6,0,.2,1)" });
     // 6. бесшовный переход: бумага на бумагу
+    // Текст письма уже скрыт в CSS (clip-path у .ink, opacity у .word и #letterCta),
+    // чтобы не вспыхнуть целиком до анимации набора.
     show("letter", "#letterGreet");
-    $$("#sheet > *, #letterCta").forEach((e) => (e.style.opacity = 0));
     anim(sheet, [{ opacity: 0, transform: `scale(${(full.height * k) / sr.height > 0 ? 1 : 1})` }, { opacity: 1, transform: "none" }], 350);
     await anim(stage, [{ opacity: 1 }, { opacity: 0 }], 350);
     scenes.envelope.style.display = "none";
@@ -192,11 +193,8 @@
     const kids = $$("#sheet > *");
     kids.forEach((e) => { if (!e.matches(".sheet-greet,.sheet-sign,.sheet-body")) anim(e, [{ opacity: 0 }, { opacity: 1 }], 600); });
     const greet = $("#greetText"), sign = $("#signText");
-    $(".sheet-greet").style.opacity = 1; $(".sheet-body").style.opacity = 1; $(".sheet-sign").style.opacity = 1;
-    sign.style.clipPath = "inset(0 100% 0 0)";
     await anim(greet, [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 900, easing: "ease-out" });
     const words = $$(".sheet-body .word");
-    words.forEach((w) => (w.style.opacity = 0));
     for (let i = 0; i < words.length; i++) {
       anim(words[i], [{ opacity: 0, transform: "translateY(6px)", filter: "blur(3px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 500 });
       await wait(/[.,?!]$/.test(words[i].textContent.trim()) ? 260 : 70);
@@ -634,28 +632,33 @@
     goHome(true);
   });
 
-  /* ---------- Отправка в Formspree ---------- */
+  /* ---------- Отправка через FormSubmit ---------- */
   class SendError extends Error { constructor(kind, msg) { super(msg || kind); this.kind = kind; } }
   async function send(answer, extra = {}) {
-    const id = (C.formspreeId || "").trim();
-    if (!id) throw new SendError("not-configured");
+    const email = (C.formEmail || "").trim();
+    if (!email) throw new SendError("not-configured");
     const payload = {
       invitation: "First date", name: C.recipient || "Саяра", answer,
       venue: C.venue || "LAVLA Almaty", date: hasDate ? C.date.trim() : "", time: C.time || "18:00–20:00",
       preferred_date: extra.preferred_date || "", preferred_time: extra.preferred_time || "", message: extra.message || "",
-      submitted_at: new Date().toISOString()
+      submitted_at: new Date().toISOString(),
+      _subject: "Just for You: ответ Саяры",
+      _template: "table",
+      _captcha: "false"
     };
     const ctrl = new AbortController();
     const to = setTimeout(() => ctrl.abort(), 15000);
     let res;
     try {
-      res = await fetch(`https://formspree.io/f/${encodeURIComponent(id)}`, {
-        method: "POST", headers: { Accept: "application/json", "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal
+      res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal
       });
     } catch (e) { throw new SendError("network"); } finally { clearTimeout(to); }
     let data = {};
     try { data = await res.json(); } catch (e) { /* пустой ответ */ }
-    if (!res.ok || data.ok === false || data.errors) throw new SendError("server", (data.errors || []).map((x) => x.message).join(", "));
+    if (!res.ok || (data.success !== "true" && data.success !== true)) {
+      throw new SendError("server", data.message || data.error || "");
+    }
     return data;
   }
   function errText(e) {
