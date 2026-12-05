@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200">
+<defs>
+ <radialGradient id="pg" cx="0" cy="0" r="12" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="#C98A9F"/><stop offset=".5" stop-color="#F1C9D4"/><stop offset="1" stop-color="#FBE6EB"/></radialGradient>
+ <g id="pt"><path d="M0 0C-4-3-6-8-4-12l2 1.5L0-13l2 2.5L4-12C6-8 4-3 0 0z" fill="url(#pg)" stroke="#E2B3C1" stroke-width=".6"/></g>
+ <g id="fl"><use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/><circle r="2.2" fill="#C8A678"/><g fill="#9A5B6F"><circle cy="-5" r=".8"/><circle cx="4.7" cy="-1.5" r=".8"/><circle cx="2.9" cy="4" r=".8"/><circle cx="-2.9" cy="4" r=".8"/><circle cx="-4.7" cy="-1.5" r=".8"/></g></g>
+ <g id="bd"><path d="M0 0C-3-2-3.5-6 0-9 3.5-6 3-2 0 0z" fill="#EBB2C2" stroke="#D99AAD" stroke-width=".6"/><path d="M0 0l-2.5 2.5M0 0l2.5 2.5" stroke="#7E5A4E" stroke-width="1"/></g>
+</defs>
+<g fill="none" stroke="#6E4A44" stroke-linecap="round">
+ <path d="M-6 6C40 18 70 34 110 46S190 70 252 64" stroke-width="5"/>
+ <path d="M70 36C80 56 84 78 80 104" stroke-width="3"/>
+ <path d="M140 56c10-16 26-26 44-30" stroke-width="2.6"/>
+ <path d="M190 66c8 14 10 30 6 46" stroke-width="2.2"/>
+ <path d="M30 18c-4 20 0 36 10 52" stroke-width="2.4"/>
+ <path d="M112 47c-2 18 4 34 14 46" stroke-width="2"/>
+</g>
+<use href="#fl" transform="translate(80 104) scale(1.25) rotate(10)"/>
+<use href="#fl" transform="translate(66 86) scale(.95) rotate(-20)"/>
+<use href="#fl" transform="translate(184 26) scale(1.15)"/>
+<use href="#fl" transform="translate(162 38) scale(.9) rotate(30)"/>
+<use href="#fl" transform="translate(196 112) scale(1.1) rotate(-12)"/>
+<use href="#fl" transform="translate(40 70) scale(1.2) rotate(25)"/>
+<use href="#fl" transform="translate(126 93) scale(1) rotate(-5)"/>
+<use href="#fl" transform="translate(234 62) scale(1.05) rotate(40)"/>
+<use href="#fl" transform="translate(104 44) scale(.85) rotate(12)"/>
+<use href="#bd" transform="translate(28 34) rotate(-30)"/>
+<use href="#bd" transform="translate(150 50) rotate(20)"/>
+<use href="#bd" transform="translate(212 70) rotate(60)"/>
+<use href="#bd" transform="translate(92 66) rotate(-50)"/>
+</svg>
