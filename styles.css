@@ -174,7 +174,7 @@ h1,h2{font-family:var(--serif);font-weight:500;color:var(--wine);margin:0}
 .polaroid{position:absolute;left:20px;top:10px;width:var(--pw);margin:0;padding:calc(var(--pw)*.055) calc(var(--pw)*.055) calc(var(--pw)*.2);background:#FFFDFB;border-radius:2px;
   box-shadow:0 18px 30px -16px rgba(78,42,54,.45),0 2px 4px rgba(78,42,54,.12);transition:transform .6s cubic-bezier(.2,.9,.25,1.12),opacity .4s;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
 .polaroid.is-dragging{transition:none;cursor:grabbing}
-.polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#F1E4E4;pointer-events:none;-webkit-user-drag:none}
+.polaroid img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:center;background:#F1E4E4;pointer-events:none;-webkit-user-drag:none}
 .polaroid figcaption{position:absolute;left:0;right:0;bottom:calc(var(--pw)*.045);text-align:center;font-family:var(--hand);font-size:calc(var(--pw)*.085);color:var(--wine)}
 .polaroid::before{content:"";position:absolute;top:-10px;left:50%;width:34%;height:22px;transform:translateX(-50%) rotate(var(--tape,-3deg));background:rgba(236,198,208,.7);box-shadow:0 1px 2px rgba(0,0,0,.06);
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 3px,transparent 3px 7px)}
@@ -187,7 +187,7 @@ h1,h2{font-family:var(--serif);font-weight:500;color:var(--wine);margin:0}
 .swipe-hint{margin:-4px 0 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dusty);opacity:.8}
 .lightbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(78,42,54,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .lightbox[hidden]{display:none}
-.polaroid--big{position:relative;left:auto;top:auto;--pw:min(86vw,440px,calc(70vh*.8));transform:rotate(-1.5deg);cursor:zoom-out;transition:none}
+.polaroid--big{position:relative;left:auto;top:auto;--pw:min(86vw,440px,calc(70vh*.95));transform:rotate(-1.5deg);cursor:zoom-out;transition:none}
 .lightbox-close{position:absolute;top:calc(var(--sat) + 14px);right:calc(var(--sar) + 14px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,251,248,.9);font-size:26px;color:var(--wine);cursor:pointer}
 
 /* ---------- Сцена 4: билет ---------- */
