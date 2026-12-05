@@ -15,7 +15,7 @@ const CONFIG = {
   venue: "LAVLA Almaty",
   date: "",
   time: "18:00–20:00",
-  formEmail: "vnf33zbj@mail.grokbot.com"
+  formEmail: "78c3e0c859d9d37d2f1a7b24535cc580"
 };
 
 /* Тексты, которые можно поправить без изменения кода. */
