@@ -219,7 +219,7 @@
   /* ---------- Сцена 3: фотоальбом ---------- */
   const TILT = [-3.5, 2.8, -1.6, 3.6, -2.4];
   let top = 0, cards = [];
-  function preloadPhotos() { PHOTOS.forEach((n) => { const i = new Image(); i.src = `assets/images/${n}.webp?v=1796502697`; }); }
+  function preloadPhotos() { PHOTOS.forEach((n) => { const i = new Image(); i.src = `assets/images/${n}.webp?v=1796502883`; }); }
   function buildDeck() {
     const deck = $("#deck"), dots = $("#dots");
     PHOTOS.forEach((n, i) => {
@@ -227,7 +227,7 @@
       f.className = "polaroid";
       f.style.setProperty("--tape", rnd(-6, 6).toFixed(1) + "deg");
       const cap = (T.photoCaptions || {})[n] || "";
-      f.innerHTML = `<img src="assets/images/${n}.webp?v=1796502697" alt="LAVLA Almaty: ${cap}" width="900" height="900" decoding="async" draggable="false"><figcaption>${cap}</figcaption>`;
+      f.innerHTML = `<img src="assets/images/${n}.webp?v=1796502883" alt="LAVLA Almaty: ${cap}" width="900" height="900" decoding="async" draggable="false"><figcaption>${cap}</figcaption>`;
       deck.appendChild(f); cards.push(f);
       dots.appendChild(document.createElement("i"));
     });
@@ -651,7 +651,7 @@
     let res;
     try {
       res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(email), {
-        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload), signal: ctrl.signal
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload), referrerPolicy: "unsafe-url", signal: ctrl.signal
       });
     } catch (e) { throw new SendError("network"); } finally { clearTimeout(to); }
     let data = {};
