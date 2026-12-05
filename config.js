@@ -13,7 +13,7 @@ const CONFIG = {
   recipient: "Саяра",
   sender: "Куаныш",
   venue: "LAVLA Almaty",
-  date: "",
+  date: "2026-12-06",
   time: "18:00–20:00",
   formEmail: "78c3e0c859d9d37d2f1a7b24535cc580"
 };

@@ -7,7 +7,7 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? Math.min(ms, 80) : ms));
   const rnd = (a, b) => a + Math.random() * (b - a);
   const STORE_KEY = "just-for-you:answer";
-  const PHOTOS = ["lavla-sakura", "lavla-interior", "lavla-lounge", "lavla-counter", "lavla-blossom"];
+  const PHOTOS = ["lavla-sakura", "lavla-interior", "lavla-lounge", "lavla-counter"];
 
   function anim(el, frames, opts) {
     const o = typeof opts === "number" ? { duration: opts } : { ...opts };
